@@ -364,7 +364,16 @@
             padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--cizgi);
         }
         .kunye li.canli { color: var(--yesil); border-color: rgba(61,220,132,0.25); background: rgba(61,220,132,0.07); }
-        .bolum .baglantilar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+        .bolum .baglantilar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+        .hesaplar { display: flex; flex-wrap: wrap; gap: 8px; }
+        .hesaplar a {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 1px solid var(--cizgi-2); background: rgba(255,255,255,0.03); color: var(--soluk);
+            transition: color .2s, border-color .2s, transform .2s;
+        }
+        .hesaplar a:hover { color: var(--renk); border-color: var(--renk); transform: translateY(-2px); }
+        .hesaplar svg { width: 17px; height: 17px; }
         .bolum .dugme-cizgi:hover { border-color: var(--renk); color: var(--renk); }
 
         .ray-baslik { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -519,7 +528,8 @@
         .takip-kart h2 { margin: 0; font: 400 clamp(52px, 9vw, 112px)/0.88 var(--baslik); text-transform: uppercase; }
         .takip-kart p { margin: 20px 0 0; font-size: 18px; font-weight: 500; max-width: 520px; }
         .sosyal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 32px; max-width: 560px; }
-        @media (min-width: 560px) { .sosyal { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        @media (min-width: 560px) { .sosyal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 1100px) { .sosyal { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 680px; } }
         .sosyal a {
             display: flex; flex-direction: column; gap: 14px;
             padding: 16px; border-radius: 16px;
@@ -698,6 +708,7 @@
         <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
         <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/></g><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></symbol>
         <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+        <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></symbol>
         <symbol id="i-oynat" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
         <symbol id="i-sag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
         <symbol id="i-sol" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
@@ -924,6 +935,7 @@
                             <a href="https://www.instagram.com/12coin12mo/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><div><b>Instagram</b><span>@12coin12mo</span></div></a>
                             <a href="https://www.tiktok.com/@12coin12mo" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg><div><b>TikTok</b><span>@12coin12mo</span></div></a>
                             <a href="https://x.com/12Coin12Mo" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg><div><b>X</b><span>@12Coin12Mo</span></div></a>
+                            <a href="https://www.facebook.com/1329491853585961" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><div><b>Facebook</b><span>12in12</span></div></a>
                         </div>
                         <div class="eposta">
                             <a href="mailto:build@12in12.co">build@12in12.co</a>
@@ -981,7 +993,6 @@
       "metin": "Serinin ilk şirketi: yapay zekâ desteğiyle tasarlanan poster ve tablolar. 10 tematik koleksiyon ve sitede 9 odalı sanal ev turu var. E-ticaret sitesini 1 dolara kurup ilk satışı aldığım an Part 4’te.",
       "site": "https://sumerartdecoration.com",
       "siteAd": "sumerartdecoration.com",
-      "kanal": "https://www.youtube.com/@sumerartdecoration",
       "kunye": [
         "Part 1–4",
         "Ocak 2026",
@@ -1031,7 +1042,13 @@
           "ad": "Banyo duvarına okunacak bir şey"
         }
       ],
-      "yakinda": []
+      "yakinda": [],
+      "sosyal": {
+        "instagram": "https://www.instagram.com/sumerart.co/",
+        "facebook": "https://www.facebook.com/335256626327671",
+        "tiktok": "https://www.tiktok.com/@sumerartdecoration",
+        "youtube": "https://www.youtube.com/@sumerartdecoration"
+      }
     },
     {
       "no": "02",
@@ -1042,7 +1059,6 @@
       "metin": "Etkinlik organizatörü ses, ışık, görüntü ve simultane çeviri ihtiyacını tek formla giriyor; referanslı AV firmalarından gelen teklifleri yan yana karşılaştırıyor. Organizatör için ücretsiz; AV firmaları için de atıl ekipmanı kazanca çevirmenin yolu.",
       "site": "https://sync-av.co",
       "siteAd": "sync-av.co",
-      "kanal": "https://www.youtube.com/@syncavco",
       "kunye": [
         "Part 5–9",
         "Şubat 2026",
@@ -1089,7 +1105,14 @@
           "ad": "AV firmalarını tek tek aramayın"
         }
       ],
-      "yakinda": []
+      "yakinda": [],
+      "sosyal": {
+        "instagram": "https://www.instagram.com/syncav.co/",
+        "facebook": "https://www.facebook.com/1647358555120075",
+        "tiktok": "https://www.tiktok.com/@syncav.co",
+        "x": "https://x.com/SyncAv",
+        "youtube": "https://www.youtube.com/@syncavco"
+      }
     },
     {
       "no": "03",
@@ -1100,7 +1123,6 @@
       "metin": "Toplantı ve konferanslar için yapay zekâlı canlı çeviri ve transkript. Kabin, kablo ve alıcı cihaz gerekmez: katılımcılar uygulama indirmeden QR kodla, kendi telefonundan dinler. Sonunda transkript, yönetici özeti ve aksiyon maddeleri gelir.",
       "site": "https://sync-scribe.co",
       "siteAd": "sync-scribe.co",
-      "kanal": "https://www.youtube.com/@Syncscribe_co",
       "kunye": [
         "Part 10–12",
         "Temmuz 2026",
@@ -1141,7 +1163,14 @@
           "ad": "Önce ücretsiz demoyla görün"
         }
       ],
-      "yakinda": []
+      "yakinda": [],
+      "sosyal": {
+        "instagram": "https://www.instagram.com/syncscribe.co/",
+        "facebook": "https://www.facebook.com/1363391530190915",
+        "tiktok": "https://www.tiktok.com/@syncscribe.co",
+        "x": "https://x.com/syncscribe_co",
+        "youtube": "https://www.youtube.com/@Syncscribe_co"
+      }
     },
     {
       "no": "04",
@@ -1180,20 +1209,24 @@
         }
       ],
       "marka": [],
-      "yakinda": []
+      "yakinda": [],
+      "sosyal": {
+        "instagram": "https://www.instagram.com/vetbrainapp/",
+        "facebook": "https://www.facebook.com/1495284906994558",
+        "youtube": "https://www.youtube.com/@vetbrainapp"
+      }
     },
     {
       "no": "05",
       "ad": "Dekor Asistanı",
       "renk": "#C9974A",
-      "durum": "Şu an",
-      "simdi": true,
+      "durum": "Yayında",
       "slogan": "Yapacağın iş, müşterinin evinde böyle duracak",
       "metin": "Mobilya ve dekorasyon ustaları için yapay zekâlı görselleştirme uygulaması. Usta odanın fotoğrafını çekiyor, ölçüleri ve \"ne nereye gelecek\" notunu giriyor, stil kataloğundan seçiyor; yarım dakikada müşteriye gösterilecek temsilî görsel hazır.",
       "site": "https://dekor-asistani.netlify.app",
       "siteAd": "dekor-asistani.netlify.app",
       "kunye": [
-        "Part 17+",
+        "Part 17–19",
         "Ekim 2026",
         "PWA"
       ],
@@ -1212,6 +1245,29 @@
           "id": "poICR9IQank",
           "part": 19,
           "ad": "Dekor Asistanı Ustalara Nasıl Açılıyor? Kapalı Pilot"
+        }
+      ],
+      "marka": [],
+      "yakinda": []
+    },
+    {
+      "no": "06",
+      "ad": "Chat & Chill",
+      "renk": "#FF5B3A",
+      "durum": "Şu an",
+      "simdi": true,
+      "slogan": "Dizi ve film evrenlerinden soru kartları",
+      "metin": "Arkadaş arasında oynanan bir kart oyunu: her deste bir dizi ya da film evreninden geliyor. Her kartta herkes oynar; kimi kart okuyanı tahmin ettirir, kimi iki kişiyi düelloya sokar. 3–8 kişiyle oynanır, puansız rahat modu da var.",
+      "kunye": [
+        "Part 20+",
+        "Kasım 2026",
+        "Kart oyunu"
+      ],
+      "bolumler": [
+        {
+          "id": "C5EU0KcjjOk",
+          "part": 20,
+          "ad": "Altıncı İşim Chat & Chill: Dizi Evreninden Soru Kartları"
         }
       ],
       "marka": [],
@@ -1306,6 +1362,14 @@
             </div>
             <div class="ray" id="ray-${raySay}">${icerik}</div>`;
 
+        // Girişimin sosyal hesapları (sosyal: { instagram, facebook, tiktok, x, youtube }); eski "kanal" alanı YouTube sayılır
+        const HESAP_TURU = [['instagram', 'ig', 'Instagram'], ['facebook', 'fb', 'Facebook'], ['tiktok', 'tt', 'TikTok'], ['x', 'x', 'X'], ['youtube', 'yt', 'YouTube']];
+        const hesapIkonlari = (g) => {
+            const h = { ...(g.kanal ? { youtube: g.kanal } : {}), ...(g.sosyal || {}) };
+            const a = HESAP_TURU.filter(([k]) => h[k]).map(([k, i, ad]) => `<a href="${h[k]}" target="_blank" rel="noopener" aria-label="${kacis(g.ad)} ${ad}" title="${ad}">${ikon(i)}</a>`).join('');
+            return a ? `<div class="hesaplar">${a}</div>` : '';
+        };
+
         let html = '';
         let raySay = 0;
         GIRISIMLER.forEach((g) => {
@@ -1330,8 +1394,8 @@
                     <p class="metin">${kacis(g.metin)}</p>
                     <ul class="kunye"><li class="canli">● ${g.simdi ? 'Geliştiriliyor' : 'Yayında'}</li>${kunye}</ul>
                     <div class="baglantilar">
-                        <a class="dugme dugme-cizgi dugme-kucuk" href="${g.site}" target="_blank" rel="noopener">${kacis(g.siteAd)}${ikon('dis')}</a>
-                        ${g.kanal ? `<a class="dugme dugme-cizgi dugme-kucuk" href="${g.kanal}" target="_blank" rel="noopener">${ikon('yt')}Kanal</a>` : ''}
+                        ${g.site ? `<a class="dugme dugme-cizgi dugme-kucuk" href="${g.site}" target="_blank" rel="noopener">${kacis(g.siteAd)}${ikon('dis')}</a>` : ''}
+                        ${hesapIkonlari(g)}
                     </div>
                 </div>
                 <div style="min-width:0">${raylar}</div>
@@ -1368,7 +1432,7 @@
 
         // Sırada listesi
         $('#siradaListe').innerHTML = (ICERIK.sirada || []).map((m) =>
-            `<li><span class="kod">${kacis(m.kod)}</span><b>${kacis(m.baslik)}</b><span>${kacis(m.alt || '')}</span></li>`).join('');
+            `<li><span class="kod">${kacis(m.sabit && /^GİRİŞİM/.test(m.kod) ? 'GİRİŞİM ' + String(GIRISIMLER.length + 1).padStart(2, '0') : m.kod)}</span><b>${kacis(m.baslik)}</b><span>${kacis(m.alt || '')}</span></li>`).join('');
 
         // Yerel kapak yoksa YouTube kapağına düş
         document.querySelectorAll('img[data-yedek]').forEach((img) => {

@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const KAYIT = process.env.ORKESTRA_KAYIT || 'C:/Users/Serhat/Desktop/12in12/sosyal-orkestra/kayit/icerikler.json';
@@ -23,6 +23,7 @@ const KAPAK_BEKLEME_SA = 6; // dikey kapak hazır değilse bu kadar saat bekle, 
 const LOG_KLASOR = path.join(KOK, 'loglar');
 const DURUM = path.join(LOG_KLASOR, 'site-guncelle-durum.json');
 const SAYFA = path.join(KOK, 'index.html');
+const EPOSTA_YARDIMCISI = process.env.ORKESTRA_EPOSTA || 'C:/Users/Serhat/Desktop/12in12/sosyal-orkestra/scripts/eposta.mjs';
 const JSON_BLOK = /(<script type="application\/json" id="icerik">\r?\n)([\s\S]*?)(\r?\n\s*<\/script>)/;
 
 fs.mkdirSync(LOG_KLASOR, { recursive: true });
@@ -44,13 +45,20 @@ function bildir(baslik, metin) {
     { env: { ...process.env, BILDIRIM_BASLIK: baslik, BILDIRIM_METIN: String(metin).slice(0, 240) }, windowsHide: true });
 }
 // Aynı uyarıyı günde bir kez ver (saatlik görev her turda tekrarlamasın)
-function gunlukUyari(anahtar, baslik, metin) {
+// eposta: true → orkestranın SMTP yardımcısıyla Serhat'a e-posta da gider (yalnız Windows bildirimi iki kez gözden kaçtı, 22.11)
+async function gunlukUyari(anahtar, baslik, metin, { eposta = false } = {}) {
   const d = jsonOku(DURUM, {});
   const gun = SIMDI.toISOString().slice(0, 10);
   if (d[anahtar] === gun) return;
   d[anahtar] = gun;
   fs.writeFileSync(DURUM, JSON.stringify(d, null, 2));
   bildir(baslik, metin);
+  if (!eposta || process.env.SITE_BILDIRIM_KAPALI === '1') return;
+  try {
+    const { epostaGonder } = await import(pathToFileURL(EPOSTA_YARDIMCISI).href);
+    const e = await epostaGonder({ konu: baslik, govde: metin });
+    log(e.gonderildi ? 'uyarı e-postası gönderildi' : 'uyarı e-postası gitmedi: ' + e.neden);
+  } catch (e) { log('uyarı e-postası gönderilemedi: ' + e.message); }
 }
 
 function git(...args) {
@@ -115,7 +123,7 @@ async function main() {
     if (!durum.ok) { log('git status hatası: ' + durum.err); return; }
     if (durum.out) {
       log('sitede commit edilmemiş değişiklik var; bu tur atlandı');
-      gunlukUyari('kirli', '12in12.co otomatik güncelleme bekliyor', 'Site klasöründe gönderilmemiş elle değişiklik var. Commit edilince yeni videolar kendiliğinden eklenir.');
+      await gunlukUyari('kirli', '12in12.co otomatik güncelleme bekliyor', 'Site klasöründe gönderilmemiş elle değişiklik var. Commit edilince yeni videolar kendiliğinden eklenir.');
       return;
     }
     const cek = git('pull', '--ff-only', '-q');
@@ -159,7 +167,9 @@ async function main() {
       const g = girisimBul(c.girisim);
       if (!g) {
         log(`Part ${c.no} "${c.girisim}" girişimine ait ama sitede bu girişim yok; eklenmedi`);
-        gunlukUyari(`yeni-girisim-${c.no}`, '12in12.co: yeni girişim tanıtımı gerekiyor', `Part ${c.no} "${c.girisim}" için yayında ama sitede bu girişimin bölümü yok. Claude Code'dan ekletebilirsin.`);
+        await gunlukUyari(`yeni-girisim-${c.no}`, `12in12.co: ${c.girisim} girişimi sitede yok`,
+          `Part ${c.no} (${c.girisim}) YouTube'da yayında ama 12in12.co'da bu girişimin bölümü yok, bu yüzden video siteye eklenmedi.\n\nClaude Code'a "12in12.co'ya ${c.girisim} girişimini ekle" demen yeterli; bölüm eklenince bu ve sonraki Part'lar kendiliğinden gelir.`,
+          { eposta: true });
         continue;
       }
       const kapak = await dikeyKapak(id).catch(() => null);
@@ -221,7 +231,7 @@ async function main() {
       fs.writeFileSync(SAYFA, html);
       yeniKapaklar.forEach((k) => fs.rmSync(k, { force: true }));
       log('derleme hatası, değişiklik geri alındı: ' + (d.stderr || d.stdout).slice(0, 500));
-      gunlukUyari('derleme', '12in12.co otomatik güncelleme hatası', 'Derleme başarısız oldu; değişiklik geri alındı. Ayrıntı: loglar/site-guncelle.log');
+      await gunlukUyari('derleme', '12in12.co otomatik güncelleme hatası', 'Derleme başarısız oldu; değişiklik geri alındı. Ayrıntı: loglar/site-guncelle.log');
       return;
     }
   }
