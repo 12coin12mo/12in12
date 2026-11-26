@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sayfa bulunamadı | 12in12.co</title>
     <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +22,8 @@
         .atla:focus { left: 8px; }
         header, main, footer { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 16px; }
         header { padding-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--kenar); }
-        .logo { font: 800 22px/1 'Inter', sans-serif; color: #F4F4F5; text-decoration: none; letter-spacing: -0.04em; }
+        .logo { display: inline-flex; text-decoration: none; }
+        .logo img { display: block; width: auto; height: 30px; }
         main { flex: 1; padding-top: 56px; padding-bottom: 56px; }
         .kod { color: var(--sari); font-size: 14px; font-weight: 600; letter-spacing: .1em; margin: 0 0 8px; }
         h1 { font: 300 clamp(28px, 5vw, 40px)/1.2 'Manrope', sans-serif; color: #fff; margin: 0 0 16px; letter-spacing: -0.02em; text-wrap: balance; }
@@ -38,7 +40,7 @@
 </head>
 <body>
     <a class="atla" href="#icerik">İçeriğe geç</a>
-    <header><a class="logo" href="/">12in12.co</a></header>
+    <header><a class="logo" href="/" aria-label="12in12.co ana sayfa"><img src="/img/logo/12in12-logo-koyu.svg" width="74" height="30" alt=""></a></header>
     <main id="icerik">
         <p class="kod">404</p>
         <h1>Aradığın sayfa burada değil</h1>
