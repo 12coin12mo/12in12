@@ -11,6 +11,14 @@
 - [Syncscribe](https://sync-scribe.co): Girişim 03. Toplantı ve konferanslar için yapay zekâlı canlı çeviri ve transkript. Katılımcılar uygulama indirmeden QR kodla kendi telefonundan dinler; sonunda transkript, yönetici özeti ve aksiyon maddeleri gelir.
 - [VetBrain](https://vetbrain.netlify.app): Girişim 04. Veteriner hekimler için muayene notu asistanı; konuşmadan düzenli kayıt, kontrol ve aşı tarihleri takvime düşer. Doz önerisi yapmaz; kayıt hekim onaylamadan kesinleşmez.
 
+## Yazılar
+
+- [Yapay zekâ maliyetini 37 sentten 17 sente nasıl indirdim](https://12in12.co/yazilar/yapay-zeka-api-maliyeti-dusurmek/): VetBrain'in canlı muayene asistanında muayene başına maliyetin 0,369 $'dan 0,170 $'a inişi: ölçüm düzeneği, önbellek sınırı, çıkış token'ı, kalite tablosu, reddedilen ucuz modeller.
+- [Bugün yapay zekâyla sıfırdan iş kursam böyle kurardım](https://12in12.co/yazilar/yapay-zekayla-sifirdan-is-kurmak/): Altı adım ve ilk hafta planı: önce müşteri, tek sayfa, iş modeli, tekrar eden işe ajan, ölçüm, ilk günden anlatmak.
+- [Sosyal medyamı yöneten 8 yapay zekâ ajanı](https://12in12.co/yazilar/sosyal-medya-yapay-zeka-ajanlari/): 393 paylaşım, 686 taslak, 736 kontrol (730 onay, 6 ret); her ajanın görevi, hatası ve modeli.
+- [Sosyal medyayı yapay zekâya verdim: 53 paylaşım, 2 yorum](https://12in12.co/yazilar/yapay-zeka-sosyal-medya-53-paylasim-2-yorum/): 17.09–17.10.2026 arasında 19 hesapta 53 paylaşım, 5.505 izlenme, 2 yorum; platform tablosu ve dört hata.
+- [Bütün yazılar](https://12in12.co/yazilar/)
+
 ## Videolar ve hesaplar
 
 - [YouTube @12Coin12Mo](https://www.youtube.com/@12Coin12Mo): bütün bölümler (Part 1, 2, ...) ve haftalık uzun videolar

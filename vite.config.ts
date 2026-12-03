@@ -7,7 +7,7 @@ import {defineConfig, loadEnv, type Plugin} from 'vite';
 // dateModified derleme gününe ayarlanır (otomatik video güncellemesi de derleme yaptığı için kendiliğinden tazelenir).
 function tazelik(): Plugin {
   const gun = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Istanbul'});
-  const sayfalar = ['/', '/gizlilik', '/kosullar'];
+  const sayfalar = ['/', '/gizlilik', '/kosullar', '/yazilar/', '/yazilar/yapay-zeka-api-maliyeti-dusurmek/', '/yazilar/yapay-zekayla-sifirdan-is-kurmak/', '/yazilar/sosyal-medya-yapay-zeka-ajanlari/', '/yazilar/yapay-zeka-sosyal-medya-53-paylasim-2-yorum/'];
   return {
     name: 'tazelik',
     transformIndexHtml: (html) => html.replaceAll('__DERLEME_GUNU__', gun),
@@ -44,6 +44,11 @@ export default defineConfig(({mode}) => {
           main: path.resolve(__dirname, 'index.html'),
           gizlilik: path.resolve(__dirname, 'gizlilik.html'),
           kosullar: path.resolve(__dirname, 'kosullar.html'),
+          yazilar: path.resolve(__dirname, 'yazilar/index.html'),
+          'yazilar/yapay-zeka-api-maliyeti-dusurmek': path.resolve(__dirname, 'yazilar/yapay-zeka-api-maliyeti-dusurmek/index.html'),
+          'yazilar/yapay-zekayla-sifirdan-is-kurmak': path.resolve(__dirname, 'yazilar/yapay-zekayla-sifirdan-is-kurmak/index.html'),
+          'yazilar/sosyal-medya-yapay-zeka-ajanlari': path.resolve(__dirname, 'yazilar/sosyal-medya-yapay-zeka-ajanlari/index.html'),
+          'yazilar/yapay-zeka-sosyal-medya-53-paylasim-2-yorum': path.resolve(__dirname, 'yazilar/yapay-zeka-sosyal-medya-53-paylasim-2-yorum/index.html'),
         },
       },
     },

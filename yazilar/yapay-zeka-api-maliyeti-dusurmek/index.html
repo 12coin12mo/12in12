@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yapay zekâ API maliyetini yarıya indirmek: 37 sentten 17 sente | 12in12</title>
+    <meta name="description" content="VetBrain'in canlı muayene asistanı ilk ölçümde muayene başına 0,37 dolar tutuyordu. Üç değişiklikle kaliteyi düşürmeden 0,17 dolara indirdim. Tablolar ve hatalarla.">
+    <link rel="canonical" href="https://12in12.co/yazilar/yapay-zeka-api-maliyeti-dusurmek/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Yapay zekâ API maliyetini yarıya indirmek: 37 sentten 17 sente">
+    <meta property="og:description" content="Canlı muayene asistanında ölçüm, önbellek ve çıkış token'ıyla maliyet %54 düştü; kalite tablosu dahil.">
+    <meta property="og:url" content="https://12in12.co/yazilar/yapay-zeka-api-maliyeti-dusurmek/">
+    <meta property="og:image" content="https://12in12.co/img/og.jpg?v=20261126">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/yazilar/yazi.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay zekâ API maliyetini yarıya indirmek: 37 sentten 17 sente",
+      "description": "VetBrain'in canlı muayene asistanı ilk ölçümde muayene başına 0,37 dolar tutuyordu. Üç değişiklikle kaliteyi düşürmeden 0,17 dolara indi.",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "tr",
+      "mainEntityOfPage": "https://12in12.co/yazilar/yapay-zeka-api-maliyeti-dusurmek/",
+      "author": { "@type": "Person", "name": "Serhat", "url": "https://12in12.co/" },
+      "publisher": { "@type": "Organization", "name": "12in12", "url": "https://12in12.co/" },
+      "about": ["Claude API", "prompt önbelleği", "yapay zekâ maliyeti", "VetBrain"]
+    }
+    </script>
+</head>
+<body>
+    <a class="atla" href="#ana">İçeriğe geç</a>
+    <header class="ust">
+        <a class="logo" href="/" aria-label="12in12 ana sayfa"><img src="/img/logo/12in12-logo-koyu.svg" width="74" height="30" alt=""></a>
+        <nav aria-label="Ana menü"><a href="/">Girişimler</a><a href="/yazilar/">Yazılar</a><a href="https://www.youtube.com/@12Coin12Mo" rel="noopener">YouTube</a></nav>
+    </header>
+
+    <main id="ana">
+        <article>
+            <p class="yol"><a href="/yazilar/">Yazılar</a> / Girişim 04 · VetBrain</p>
+            <h1>Yapay zekâ maliyetini <em>37 sentten 17 sente</em> nasıl indirdim</h1>
+            <p class="giris-metni">VetBrain'in canlı muayene asistanı ilk ölçümde muayene başına 0,37 dolar tutuyordu. Modeli değiştirmeden, üç değişiklikle 0,17 dolara indi. Kalite de düşmedi; bunu da ölçerek gösterdim. Aşağıda ölçüm düzeneği, tablolar ve yolda yaptığım hatalar var.</p>
+            <div class="kunye"><span>3 Aralık 2026</span><span>Serhat</span><span>Ölçüm: 1 Ekim 2026</span><span>~8 dk okuma</span></div>
+
+            <div class="rakamlar">
+                <div><b>0,369 $</b><span>ilk yöntem, 10 dakikalık muayene</span></div>
+                <div><b class="vurgu">0,170 $</b><span>yeni yöntem, aynı muayene</span></div>
+                <div><b>%54</b><span>düşüş; acil uyarılar ve özet aynı kaldı</span></div>
+            </div>
+
+            <h2>Asistan ne yapıyor?</h2>
+            <p>VetBrain, veteriner hekimler için kurduğum dördüncü girişim. Muayene sırasında konuşmayı dinleyen bir asistanı var: hekim hayvan sahibiyle konuşurken döküm yazılıyor, şablondaki sorular kendiliğinden cevaplanıyor, acil bir belirti duyulursa ekranda uyarı çıkıyor ve muayene biterken düzenli kayıt hazır oluyor.</p>
+            <p>Bunun için üç model birlikte çalışıyor:</p>
+            <ul>
+                <li><strong>Ses → yazı:</strong> Groq üzerinde Whisper (whisper-large-v3).</li>
+                <li><strong>Canlı analiz:</strong> Claude Haiku 4.5. Muayene boyunca belli aralıklarla dökümü okuyup soruları, uyarıları ve özeti güncelliyor.</li>
+                <li><strong>Nihai kayıt:</strong> Claude Sonnet 5.5. Muayene bitince bir kez çalışıp kaydı yazıyor.</li>
+            </ul>
+            <p>Masrafın büyük kısmı ortadaki adımda. Muayene sürdükçe aynı konuşma tekrar tekrar modele gidiyor.</p>
+
+            <h2>Önce ölçtüm</h2>
+            <p>Tahminle fiyat koymak istemedim. 10 dakikalık bir örnek muayene yazdım: kusma şikâyetiyle gelen bir kedi, 801 kelime, 7,4 dakika konuşma ve 2,6 dakika sessizlik. Sesi Windows'un Türkçe "Tolga" sesiyle ürettim, 18 saniyelik 34 parçaya böldüm ve gerçekten Whisper'a gönderdim. Canlı analizi de gerçek Claude çağrılarıyla, gerçek zamanlamaya göre çalıştırdım: her 18 saniyede bir yeni parça.</p>
+            <p>Fiyatlar (1 milyon token başına): Haiku 4.5 giriş 1 $, çıkış 5 $, önbellekten okuma 0,10 $, önbelleğe yazma 1,25 $. Sonnet 5.5 giriş 2 $, çıkış 10 $. Whisper saati 0,111 $.</p>
+
+            <div class="tablo"><table>
+                <thead><tr><th>10 dakikalık muayene</th><th class="s">Eski yöntem</th><th class="s">Yeni yöntem</th></tr></thead>
+                <tbody>
+                    <tr><td>Canlı analiz çağrısı</td><td class="s">34</td><td class="s">26</td></tr>
+                    <tr><td>Normal fiyatlı giriş token'ı</td><td class="s">93.817</td><td class="s">23.026</td></tr>
+                    <tr><td>Önbellekten okunan token</td><td class="s">8.458</td><td class="s">148.792</td></tr>
+                    <tr><td>Çıkış token'ı</td><td class="s">44.182</td><td class="s">15.024</td></tr>
+                    <tr><td>Canlı analiz</td><td class="s">0,321 $</td><td class="s">0,123 $</td></tr>
+                    <tr><td>Ses → yazı</td><td class="s">0,019 $</td><td class="s">0,019 $</td></tr>
+                    <tr><td>Nihai kayıt</td><td class="s">0,029 $</td><td class="s">0,028 $</td></tr>
+                    <tr class="toplam"><td>Muayene başına toplam</td><td class="s">0,369 $</td><td class="s">0,170 $</td></tr>
+                </tbody>
+            </table></div>
+            <p class="tablo-not">Kaynak: VetBrain deposundaki maliyet ölçümü, 1 Ekim 2026. Aynı döküm iki yöntemde de kullanıldı.</p>
+
+            <h2>Üç değişiklik</h2>
+            <h3>1. Her seferinde bütün konuşmayı göndermeyi bıraktım</h3>
+            <p>İlk yöntem basitti: her 15 saniyede konuşmanın tamamını modele gönder. Muayene uzadıkça her çağrı bir öncekinden pahalı oluyordu. Yeni kural şu: en az iki yeni cümle birikmeden ve 20 saniye geçmeden çağrı yok. Modele önceki analizi ve yalnız yeni metni gönderiyorum. Her beşinci çağrıda bir kez konuşmanın tamamını okutup özeti toparlıyorum. Çağrı sayısı 34'ten 26'ya indi, normal fiyatlı giriş dörtte birine düştü.</p>
+
+            <h3>2. Talimatı uzattım, maliyet düştü</h3>
+            <p>Bu kısım beni şaşırttı. Haiku 4.5, 4.096 token'dan kısa bir başlangıcı önbelleğe almıyor. Benim talimatım yaklaşık 1.000 token'dı, yani hiçbir çağrıda önbellekten okunmuyordu. Talimatı 4.684 token'a çıkardım: Whisper'ın sık karıştırdığı kelimeler için bir sözlük, acil durum rehberi ve örnekler ekledim. Artık talimat her çağrıda önbellekten, normal fiyatın onda birine okunuyor. Daha uzun talimat hem daha iyi sonuç verdi hem daha ucuza geldi.</p>
+
+            <h3>3. Asıl para çıkış token'ında</h3>
+            <p>İlk yeni sürümde canlı analiz hâlâ 0,182 $ tutuyordu. Sebebi çıkıştı: model her güncellemede bütün JSON'u baştan yazıyordu. Kuralı değiştirdim: model yalnız yeni ve değişen maddeleri yazsın, birleştirmeyi sunucu yapsın. Çıkış token'ı %66 azaldı. Çıkış token'ı girişten beş kat pahalı olduğu için en büyük kazanç buradan geldi.</p>
+
+            <p class="ders">Ucuzlatırken ilk bakılacak yer modelin ne kadar okuduğu değil, ne kadar yazdığı.</p>
+
+            <h2>Kalite düştü mü?</h2>
+            <p>Maliyeti düşürüp kaliteyi ölçmezsen, ucuzlattığını değil bozduğunu bilemezsin. Aynı muayenede iki yöntemi şu kontrollerle karşılaştırdım:</p>
+            <div class="tablo"><table>
+                <thead><tr><th>Kontrol</th><th class="s">Eski</th><th class="s">Yeni</th></tr></thead>
+                <tbody>
+                    <tr><td>Şablon sorularından otomatik cevaplanan</td><td class="s">8/8</td><td class="s">8/8</td></tr>
+                    <tr><td>Sahibin "aslında üç gün" düzeltmesi uygulandı</td><td class="s">Evet</td><td class="s">Evet</td></tr>
+                    <tr><td>"Kusmukta kan" uyarısı</td><td class="s">Var</td><td class="s">Var</td></tr>
+                    <tr><td>"Yabancı cisim yutma şüphesi" uyarısı</td><td class="s">Yok</td><td class="s">Var</td></tr>
+                    <tr><td>Özette ateş, lökositoz, ultrason, endoskopi</td><td class="s">4/4</td><td class="s">4/4</td></tr>
+                    <tr><td>İşaretlenip sonra kaybolan cevap</td><td class="s">2</td><td class="s">0</td></tr>
+                </tbody>
+            </table></div>
+            <p>Yeni yöntem bir uyarıyı fazladan yakaladı ve cevap kaybetmedi. Ama bu tabloya gelene kadar bir hata çıktı.</p>
+
+            <h3>"Kalpte üfürüm duymuyorum"</h3>
+            <p>Yalnız yeni metni gören bir güncelleme, hekimin "kalpte üfürüm duymuyorum" cümlesini "Kalp üfürümü" diye acil uyarıya çevirdi. Model cümlenin olumsuz olduğunu kaçırmıştı. Talimata olumsuz ifadeler için bir kural ve örnekler ekledim, son ölçümde bu hata görünmedi. Kural çıkışı biraz uzattı: maliyet 0,156 $'dan 0,170 $'a çıktı. Bu farkı seve seve ödüyorum.</p>
+
+            <h3>Whisper'ın uydurduğu cümleler</h3>
+            <p>Sessiz anlarda Whisper "Bu videoyu beğenmeyi unutmayın" gibi cümleler uyduruyor, bazen de kendisine verdiğim terim listesini olduğu gibi yazıyordu. İkisini cümle düzeyinde ayıklıyorum. Sözle söylenen telefon numaraları da "05-132-111-22-33" gibi garip gruplanıyordu; kişisel veri maskelemesi artık bunu da yakalıyor.</p>
+
+            <h2>Daha ucuz model denedim, almadım</h2>
+            <p>Aynı dökümle başka modelleri de ölçtüm. Groq üzerindeki gpt-oss-120b muayene başına toplamı 0,074 $'a indiriyordu, ama "yabancı cisim yutma şüphesi" uyarısını vermedi. Veteriner için kaçan bir acil uyarı, kazanılan birkaç sentten pahalı.</p>
+            <p>Ekim'in sonunda Haiku 5.5'i de denedim. Altı acil senaryoyu ikişer kez koşturdum: Haiku 4.5 24'te 24, Haiku 5.5 24'te 23 yakaladı. Kaçırdığı yine "kusmukta kan" oldu. Kuralım baştan beri aynı: yeni model eskisinden kötü olmayacak. Canlı analizde Haiku 4.5'ta kaldım. Haiku 5.5'i yalnız hatanın zarar vermediği küçük bir işte, önerilen fatura kalemlerinde kullanıyorum.</p>
+            <p>Sonradan gerçek bir kayıtla tekrar ölçtüm: 7,9 dakikalık bir muayene toplam yaklaşık 0,12 $ tuttu. Yani 5 dakikalık bir muayene 8 sent civarında.</p>
+
+            <div class="video dikey" data-id="1whjqFQuAfc">
+                <button type="button" aria-label="Part 14: VetBrain'i nasıl geliştirdik? videosunu oynat"><img src="/img/v/1whjqFQuAfc.webp" alt="" width="360" height="640" loading="lazy"><span class="oynat">Part 14'ü izle</span></button>
+            </div>
+            <p class="video-alti">Part 14: VetBrain'in geliştirme aşaması ve bu ölçümün kısa hâli (dikey, 1 dakikadan kısa).</p>
+
+            <div class="liste">
+                <h2>Kendi projende dene</h2>
+                <ol>
+                    <li><strong>Gerçek bir örnekle ölç.</strong> Tahmin değil; gerçek uzunlukta, gerçek zamanlamayla çalışan bir deneme kur ve token'ları kalem kalem yaz.</li>
+                    <li><strong>Çıkışa bak.</strong> Model her seferinde bütün cevabı yeniden mi yazıyor? Yalnız değişeni yazdır, birleştirmeyi kodda yap.</li>
+                    <li><strong>Önbellek sınırını kontrol et.</strong> Kullandığın modelin en kısa önbelleğe alınan başlangıcı kaç token? Talimatın bunun altındaysa önbellek hiç çalışmıyor olabilir.</li>
+                    <li><strong>Her şeyi her seferinde gönderme.</strong> Önceki sonucu ve yalnız yeni veriyi gönder; arada bir tam okumayla toparla.</li>
+                    <li><strong>Kaliteyi aynı örnekle ölç.</strong> Ucuzlatmadan önceki ve sonraki sonucu yan yana koy. Kaçan tek bir kritik uyarı, bütün kazancı siler.</li>
+                </ol>
+            </div>
+
+            <section class="son" aria-label="Diğer yazılar">
+                <h2>Diğer yazılar</h2>
+                <ul class="diger">
+                    <li><a href="/yazilar/yapay-zekayla-sifirdan-is-kurmak/">Bugün yapay zekâyla sıfırdan iş kursam böyle kurardım<small>Altı adım: önce müşteri, tek sayfa, iş modeli, ajanlar, ölçüm, ilk günden anlatmak.</small></a></li>
+                    <li><a href="/yazilar/sosyal-medya-yapay-zeka-ajanlari/">Sosyal medyamı yöneten 8 yapay zekâ ajanı<small>Kim ne yapıyor, nerede çuvalladı, neden hepsi aynı model değil.</small></a></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer class="alt">
+        <span>© 2026 12in12.co</span>
+        <a href="/">Ana sayfa</a>
+        <a href="/yazilar/">Yazılar</a>
+        <a href="/gizlilik">Gizlilik</a>
+        <a href="mailto:build@12in12.co">build@12in12.co</a>
+    </footer>
+    <script type="module" src="/yazilar/yazi.js"></script>
+</body>
+</html>
